@@ -1,25 +1,104 @@
 <!DOCTYPE html>
-<html lang="en">
-
+<html lang="es">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
-    {% if titulo_pagina %}
-    <title>{{titulo_pagina}}</title>
-    {% else %}
-    <title>Título predeterminado</title>
-    {% endif %}
+    <title>{% block titulo_pagina %}Odoo{% endblock %} — Mi Odoo</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/odoo.css') }}">
 </head>
-
 <body>
 
-    {% include "navegacion.html" %}
+<!-- Navbar -->
+<nav class="odoo-navbar">
+    <!-- Izquierda: icono cuadrícula + nombre app -->
+    <a href="{{ url_for('pantalla_apps') }}" class="odoo-brand">
+        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24">
+            <rect x="3" y="3" width="7" height="7" rx="1"/>
+            <rect x="14" y="3" width="7" height="7" rx="1"/>
+            <rect x="3" y="14" width="7" height="7" rx="1"/>
+            <rect x="14" y="14" width="7" height="7" rx="1"/>
+        </svg>
+        Mi Odoo
+    </a>
 
-    {% block contenido %}
+    <!-- Derecha: usuario con dropdown -->
+    <div class="nav-user-area">
+        <button class="nav-user-btn" id="userDropdownBtn"
+                onclick="toggleUserMenu()" aria-expanded="false">
+            <!-- Avatar miniatura -->
+            <div class="nav-avatar">
+                {% if current_user.foto_perfil %}
+                    <img src="{{ url_for('static', filename='uploads/perfiles/' + current_user.foto_perfil) }}"
+                         alt="{{ current_user.nombre_usuario }}">
+                {% else %}
+                    <span>{{ current_user.iniciales }}</span>
+                {% endif %}
+            </div>
+            <!-- Nombre -->
+            <span class="nav-username">{{ current_user.nombre_usuario }}</span>
+            <!-- Icono hamburguesa -->
+            <svg class="nav-hamburger" xmlns="http://www.w3.org/2000/svg" width="16" height="16"
+                 fill="currentColor" viewBox="0 0 16 16">
+                <path fill-rule="evenodd"
+                      d="M2.5 12a.5.5 0 0 1 .5-.5h10a.5.5 0 0 1 0 1H3a.5.5 0 0 1-.5-.5zm0-4a.5.5 0 0 1 .5-.5h10a.5.5 0 0 1 0 1H3a.5.5 0 0 1-.5-.5zm0-4a.5.5 0 0 1 .5-.5h10a.5.5 0 0 1 0 1H3a.5.5 0 0 1-.5-.5z"/>
+            </svg>
+        </button>
 
-    {% endblock %}
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+        <!-- Menú desplegable -->
+        <div class="nav-dropdown" id="userDropdown">
+            <a href="{{ url_for('auth.perfil') }}" class="nav-dropdown-item">
+                <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" fill="currentColor" viewBox="0 0 16 16">
+                    <path d="M8 8a3 3 0 1 0 0-6 3 3 0 0 0 0 6zm2-3a2 2 0 1 1-4 0 2 2 0 0 1 4 0zm4 8c0 1-1 1-1 1H3s-1 0-1-1 1-4 6-4 6 3 6 4zm-1-.004c-.001-.246-.154-.986-.832-1.664C11.516 10.68 10.029 10 8 10c-2.03 0-3.516.68-4.168 1.332-.678.678-.83 1.418-.832 1.664h10z"/>
+                </svg>
+                Modificar perfil
+            </a>
+            <div class="nav-dropdown-divider"></div>
+            <a href="{{ url_for('auth.logout') }}" class="nav-dropdown-item nav-dropdown-item--danger">
+                <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" fill="currentColor" viewBox="0 0 16 16">
+                    <path fill-rule="evenodd" d="M10 12.5a.5.5 0 0 1-.5.5h-8a.5.5 0 0 1-.5-.5v-9a.5.5 0 0 1 .5-.5h8a.5.5 0 0 1 .5.5v2a.5.5 0 0 0 1 0v-2A1.5 1.5 0 0 0 9.5 2h-8A1.5 1.5 0 0 0 0 3.5v9A1.5 1.5 0 0 0 1.5 14h8a1.5 1.5 0 0 0 1.5-1.5v-2a.5.5 0 0 0-1 0v2z"/>
+                    <path fill-rule="evenodd" d="M15.854 8.354a.5.5 0 0 0 0-.708l-3-3a.5.5 0 0 0-.708.708L14.293 7.5H5.5a.5.5 0 0 0 0 1h8.793l-2.147 2.146a.5.5 0 0 0 .708.708l3-3z"/>
+                </svg>
+                Cerrar sesión
+            </a>
+        </div>
+    </div>
+</nav>
+
+<!-- Flash messages -->
+{% with mensajes = get_flashed_messages(with_categories=true) %}
+    {% for categoria, mensaje in mensajes %}
+        <div class="alert odoo-flash alert-{{ categoria }} alert-dismissible fade show mb-0" role="alert">
+            {{ mensaje }}
+            <button type="button" class="btn-close btn-sm" data-bs-dismiss="alert"></button>
+        </div>
+    {% endfor %}
+{% endwith %}
+
+<!-- Breadcrumbs -->
+{% block breadcrumbs %}{% endblock %}
+
+<!-- Contenido -->
+{% block contenido %}{% endblock %}
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+function toggleUserMenu() {
+    const menu = document.getElementById('userDropdown');
+    const btn = document.getElementById('userDropdownBtn');
+    const abierto = menu.classList.toggle('abierto');
+    btn.setAttribute('aria-expanded', abierto);
+}
+// Cerrar al hacer clic fuera
+document.addEventListener('click', function(e) {
+    const btn = document.getElementById('userDropdownBtn');
+    const menu = document.getElementById('userDropdown');
+    if (btn && menu && !btn.contains(e.target) && !menu.contains(e.target)) {
+        menu.classList.remove('abierto');
+        btn.setAttribute('aria-expanded', 'false');
+    }
+});
+</script>
+{% block scripts %}{% endblock %}
 </body>
-
 </html>

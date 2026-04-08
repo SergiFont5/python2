@@ -1,0 +1,699 @@
+/* ============================================================
+   Estilos Odoo - Variables y componentes principales
+   ============================================================ */
+
+:root {
+    --odoo-purple:       #875A7B;
+    --odoo-purple-dark:  #6d4863;
+    --odoo-purple-light: #f3eef1;
+    --odoo-text-dark:    #212529;
+    --odoo-gray-bg:      #f0eeee;
+    --odoo-border:       #dee2e6;
+    --odoo-card-shadow:  0 1px 3px rgba(0, 0, 0, 0.12);
+}
+
+/* ============================================================
+   Navbar
+   ============================================================ */
+.odoo-navbar {
+    background-color: var(--odoo-purple);
+    height: 46px;
+    padding: 0 12px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+.odoo-navbar .odoo-brand {
+    color: #fff;
+    font-weight: 700;
+    font-size: 1.1rem;
+    text-decoration: none;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.odoo-navbar .odoo-brand:hover { color: rgba(255,255,255,0.85); }
+.odoo-navbar .odoo-brand svg  { fill: #fff; }
+
+/* ── Usuario: área derecha ── */
+.nav-user-area {
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+
+.nav-user-btn {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    background: none;
+    border: none;
+    color: #fff;
+    cursor: pointer;
+    padding: 4px 8px;
+    border-radius: 4px;
+    transition: background 0.15s;
+    font-size: 0.875rem;
+}
+
+.nav-user-btn:hover { background: rgba(255,255,255,0.15); }
+
+/* Avatar miniatura en navbar */
+.nav-avatar {
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.25);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.7rem;
+    font-weight: 700;
+    color: #fff;
+    overflow: hidden;
+    flex-shrink: 0;
+    border: 1px solid rgba(255,255,255,0.4);
+}
+
+.nav-avatar img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.nav-username { font-weight: 500; }
+
+.nav-hamburger { opacity: 0.8; flex-shrink: 0; }
+
+/* ── Menú desplegable ── */
+.nav-dropdown {
+    display: none;
+    position: absolute;
+    top: calc(100% + 6px);
+    right: 0;
+    background: #fff;
+    border: 1px solid var(--odoo-border);
+    border-radius: 6px;
+    box-shadow: 0 4px 16px rgba(0,0,0,0.15);
+    min-width: 200px;
+    z-index: 2000;
+    overflow: hidden;
+}
+
+.nav-dropdown.abierto { display: block; }
+
+.nav-dropdown-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 16px;
+    font-size: 0.875rem;
+    color: var(--odoo-text-dark);
+    text-decoration: none;
+    transition: background 0.1s;
+}
+
+.nav-dropdown-item:hover { background: var(--odoo-purple-light); color: var(--odoo-purple); }
+.nav-dropdown-item svg  { flex-shrink: 0; color: #888; }
+
+.nav-dropdown-item--danger       { color: #dc3545; }
+.nav-dropdown-item--danger:hover { background: #fff5f5; color: #b02a37; }
+.nav-dropdown-item--danger svg   { color: #dc3545; }
+
+.nav-dropdown-divider {
+    height: 1px;
+    background: var(--odoo-border);
+    margin: 2px 0;
+}
+
+/* ── Compatibilidad antigua (eliminada) ── */
+.nav-user, .nav-divider { display: none; }
+
+/* ============================================================
+   Barra de breadcrumbs
+   ============================================================ */
+.odoo-breadcrumb-bar {
+    background: #fff;
+    border-bottom: 1px solid var(--odoo-border);
+    padding: 8px 24px;
+    display: flex;
+    align-items: center;
+    font-size: 0.875rem;
+}
+
+.odoo-breadcrumb-bar .breadcrumb        { margin: 0; padding: 0; background: none; font-size: 0.875rem; }
+.odoo-breadcrumb-bar .breadcrumb-item a { color: var(--odoo-purple); text-decoration: none; }
+.odoo-breadcrumb-bar .breadcrumb-item a:hover      { text-decoration: underline; }
+.odoo-breadcrumb-bar .breadcrumb-item.active       { color: var(--odoo-text-dark); font-weight: 500; }
+
+/* ============================================================
+   Contenido principal
+   ============================================================ */
+.odoo-content {
+    background: var(--odoo-gray-bg);
+    min-height: calc(100vh - 46px);
+    padding: 24px;
+}
+
+/* ============================================================
+   Flash messages
+   ============================================================ */
+.odoo-flash {
+    margin: 0;
+    border-radius: 0;
+    border-left: 4px solid;
+    font-size: 0.875rem;
+}
+.odoo-flash.alert-success { border-color: #28a745; }
+.odoo-flash.alert-danger  { border-color: #dc3545; }
+.odoo-flash.alert-info    { border-color: var(--odoo-purple); }
+
+/* ============================================================
+   Botones
+   ============================================================ */
+.btn-odoo {
+    background-color: var(--odoo-purple);
+    color: #fff;
+    border: none;
+    border-radius: 4px;
+    padding: 6px 16px;
+    font-size: 0.875rem;
+    font-weight: 500;
+    transition: background-color 0.15s;
+}
+.btn-odoo:hover, .btn-odoo:focus { background-color: var(--odoo-purple-dark); color: #fff; }
+
+.btn-odoo-outline {
+    background-color: #fff;
+    color: var(--odoo-purple);
+    border: 1px solid var(--odoo-purple);
+    border-radius: 4px;
+    padding: 6px 16px;
+    font-size: 0.875rem;
+    font-weight: 500;
+    transition: background-color 0.15s, color 0.15s;
+}
+.btn-odoo-outline:hover, .btn-odoo-outline:focus {
+    background-color: var(--odoo-purple-light);
+    color: var(--odoo-purple-dark);
+}
+
+/* ============================================================
+   Páginas de autenticación
+   ============================================================ */
+.odoo-auth-page {
+    min-height: 100vh;
+    background: var(--odoo-gray-bg);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+}
+
+.odoo-auth-card {
+    background: #fff;
+    border-radius: 8px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+    width: 100%;
+    max-width: 420px;
+    overflow: hidden;
+}
+
+.odoo-auth-header {
+    background-color: var(--odoo-purple);
+    padding: 28px 32px 20px;
+    text-align: center;
+    color: #fff;
+}
+.odoo-auth-header .odoo-logo-text { font-size: 2rem; font-weight: 700; letter-spacing: 1px; }
+.odoo-auth-header .odoo-logo-sub  { font-size: 0.85rem; opacity: 0.85; margin-top: 4px; }
+
+.odoo-auth-body { padding: 28px 32px; }
+.odoo-auth-body .form-label    { font-size: 0.85rem; font-weight: 500; color: #555; margin-bottom: 4px; }
+.odoo-auth-body .form-control  { border-radius: 4px; border: 1px solid var(--odoo-border); font-size: 0.9rem; }
+.odoo-auth-body .form-control:focus {
+    border-color: var(--odoo-purple);
+    box-shadow: 0 0 0 2px rgba(135,90,123,0.2);
+}
+
+.odoo-auth-footer {
+    border-top: 1px solid var(--odoo-border);
+    padding: 16px 32px;
+    text-align: center;
+    font-size: 0.85rem;
+    color: #666;
+}
+.odoo-auth-footer a { color: var(--odoo-purple); text-decoration: none; }
+.odoo-auth-footer a:hover { text-decoration: underline; }
+
+/* ============================================================
+   Pantalla Home (lanzador de apps) - estilo Odoo
+   ============================================================ */
+.odoo-home-bg {
+    min-height: calc(100vh - 46px);
+    background: linear-gradient(135deg, #d9c9be 0%, #c4b0a5 50%, #bfada3 100%);
+    display: flex;
+    align-items: flex-start;
+    padding: 48px 40px;
+}
+
+.odoo-home-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 24px;
+    align-items: flex-start;
+}
+
+.odoo-home-app {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    text-decoration: none;
+    cursor: pointer;
+    width: 96px;
+}
+
+.odoo-home-app:hover .odoo-home-icon { transform: translateY(-3px); box-shadow: 0 8px 20px rgba(0,0,0,0.25); }
+
+.odoo-home-icon {
+    width: 82px;
+    height: 82px;
+    border-radius: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.18);
+    transition: transform 0.15s, box-shadow 0.15s;
+}
+
+.odoo-home-label {
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: #3a2a22;
+    text-align: center;
+    word-break: break-word;
+}
+
+/* ============================================================
+   Barra de herramientas (contactos)
+   ============================================================ */
+.odoo-toolbar {
+    background: #fff;
+    border-bottom: 1px solid var(--odoo-border);
+    padding: 8px 16px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+.odoo-search-form {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+}
+
+.odoo-search-input {
+    border: 1px solid var(--odoo-border);
+    border-radius: 4px;
+    padding: 5px 12px;
+    font-size: 0.875rem;
+    min-width: 200px;
+    outline: none;
+    transition: border-color 0.15s;
+}
+.odoo-search-input:focus {
+    border-color: var(--odoo-purple);
+    box-shadow: 0 0 0 2px rgba(135,90,123,0.15);
+}
+
+.toolbar-sep {
+    width: 1px;
+    height: 24px;
+    background: var(--odoo-border);
+    margin: 0 4px;
+}
+
+/* Botón Favoritos en toolbar */
+.btn-fav {
+    background: none;
+    border: 1px solid var(--odoo-border);
+    border-radius: 4px;
+    padding: 5px 12px;
+    font-size: 0.82rem;
+    color: #666;
+    text-decoration: none;
+    cursor: pointer;
+    transition: background 0.1s, color 0.1s, border-color 0.1s;
+}
+.btn-fav:hover  { background: var(--odoo-purple-light); color: var(--odoo-purple); border-color: var(--odoo-purple); }
+.btn-fav--activo {
+    background: var(--odoo-purple-light);
+    color: var(--odoo-purple);
+    border-color: var(--odoo-purple);
+    font-weight: 600;
+}
+
+/* Toggle vista kanban/lista */
+.vista-toggle {
+    display: flex;
+    border: 1px solid var(--odoo-border);
+    border-radius: 4px;
+    overflow: hidden;
+}
+
+.vista-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 5px 10px;
+    color: #888;
+    text-decoration: none;
+    background: #fff;
+    transition: background 0.1s, color 0.1s;
+    border: none;
+}
+.vista-btn + .vista-btn { border-left: 1px solid var(--odoo-border); }
+.vista-btn:hover   { background: var(--odoo-purple-light); color: var(--odoo-purple); }
+.vista-btn.activo  { background: var(--odoo-purple); color: #fff; }
+
+/* Info bajo toolbar */
+.odoo-toolbar-info {
+    background: #fafafa;
+    border-bottom: 1px solid var(--odoo-border);
+    padding: 5px 20px;
+    font-size: 0.8rem;
+    color: #888;
+}
+
+/* ============================================================
+   Estrella favorito
+   ============================================================ */
+.fav-form   { position: absolute; top: 8px; right: 8px; margin: 0; }
+
+.fav-star {
+    background: none;
+    border: none;
+    font-size: 1.1rem;
+    color: #ccc;
+    cursor: pointer;
+    padding: 0;
+    line-height: 1;
+    transition: color 0.1s, transform 0.1s;
+}
+.fav-star:hover    { color: #f0b429; transform: scale(1.2); }
+.fav-star--activo  { color: #f0b429; }
+
+/* ============================================================
+   Tarjetas de contacto (Kanban)
+   ============================================================ */
+.odoo-kanban-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 16px;
+    padding: 20px;
+    background: var(--odoo-gray-bg);
+}
+
+.contacto-card {
+    background: #fff;
+    border-radius: 8px;
+    box-shadow: var(--odoo-card-shadow);
+    padding: 20px 16px 14px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    position: relative;
+    transition: box-shadow 0.15s;
+}
+.contacto-card:hover { box-shadow: 0 4px 12px rgba(0,0,0,0.16); }
+
+.contacto-avatar {
+    width: 64px;
+    height: 64px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.3rem;
+    font-weight: 700;
+    color: #fff;
+    margin-bottom: 12px;
+    overflow: hidden;
+    flex-shrink: 0;
+}
+.contacto-avatar img { width: 100%; height: 100%; object-fit: cover; }
+
+.contacto-nombre  { font-weight: 600; font-size: 0.95rem; color: var(--odoo-text-dark); margin-bottom: 2px; word-break: break-word; }
+.contacto-empresa { font-size: 0.8rem; color: #888; margin-bottom: 6px; }
+
+.contacto-info {
+    font-size: 0.78rem;
+    color: #666;
+    width: 100%;
+    text-align: left;
+    margin-top: 8px;
+    border-top: 1px solid var(--odoo-border);
+    padding-top: 8px;
+}
+.contacto-info .info-row {
+    display: flex;
+    align-items: flex-start;
+    gap: 6px;
+    margin-bottom: 3px;
+    word-break: break-all;
+}
+.contacto-info .info-row svg { flex-shrink: 0; margin-top: 1px; color: var(--odoo-purple); }
+
+.contacto-actions {
+    display: flex;
+    gap: 6px;
+    margin-top: 10px;
+    width: 100%;
+    justify-content: flex-end;
+}
+.contacto-actions .btn { font-size: 0.75rem; padding: 3px 10px; border-radius: 4px; }
+
+/* ============================================================
+   Vista Lista (tabla de contactos)
+   ============================================================ */
+.odoo-list-wrapper {
+    background: var(--odoo-gray-bg);
+    padding: 16px 20px;
+}
+
+.odoo-list-table {
+    width: 100%;
+    background: #fff;
+    border-collapse: collapse;
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: var(--odoo-card-shadow);
+    font-size: 0.875rem;
+}
+
+.odoo-list-table thead tr {
+    background: #f8f9fa;
+    border-bottom: 2px solid var(--odoo-border);
+}
+
+.odoo-list-table th {
+    padding: 10px 12px;
+    font-size: 0.78rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: #888;
+    white-space: nowrap;
+}
+
+.odoo-list-row {
+    border-bottom: 1px solid #f0f0f0;
+    transition: background 0.1s;
+}
+.odoo-list-row:last-child { border-bottom: none; }
+.odoo-list-row:hover { background: var(--odoo-purple-light); }
+.odoo-list-row.fav-row { background: #fffdf0; }
+.odoo-list-row.fav-row:hover { background: #fff8d6; }
+
+.odoo-list-table td {
+    padding: 10px 12px;
+    color: #444;
+    vertical-align: middle;
+}
+
+.col-fav      { width: 32px; padding: 0 4px 0 12px !important; }
+.col-avatar   { width: 40px; padding: 8px 4px !important; }
+.col-nombre   { font-weight: 500; color: var(--odoo-text-dark); }
+.col-acciones { width: 140px; white-space: nowrap; text-align: right; }
+
+/* Avatar pequeño en lista */
+.contacto-avatar-sm {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.7rem;
+    font-weight: 700;
+    color: #fff;
+    overflow: hidden;
+    flex-shrink: 0;
+}
+.contacto-avatar-sm img { width: 100%; height: 100%; object-fit: cover; }
+
+.list-nombre    { font-weight: 500; }
+.badge-empresa  {
+    display: inline-block;
+    font-size: 0.65rem;
+    background: var(--odoo-purple-light);
+    color: var(--odoo-purple);
+    border-radius: 10px;
+    padding: 1px 7px;
+    margin-left: 6px;
+    font-weight: 600;
+    vertical-align: middle;
+}
+
+/* ============================================================
+   Formulario de contacto
+   ============================================================ */
+.odoo-form-wrapper {
+    background: #fff;
+    border-radius: 8px;
+    box-shadow: var(--odoo-card-shadow);
+    margin: 20px 24px;
+    overflow: hidden;
+}
+
+.odoo-form-header {
+    padding: 20px 24px 16px;
+    border-bottom: 1px solid var(--odoo-border);
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+.odoo-form-avatar {
+    width: 80px;
+    height: 80px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.8rem;
+    font-weight: 700;
+    color: #fff;
+    background-color: var(--odoo-purple);
+    flex-shrink: 0;
+    overflow: hidden;
+    cursor: pointer;
+    position: relative;
+}
+.odoo-form-avatar img { width: 100%; height: 100%; object-fit: cover; }
+.odoo-form-avatar .avatar-overlay {
+    position: absolute;
+    inset: 0;
+    background: rgba(0,0,0,0.35);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    transition: opacity 0.15s;
+    border-radius: 50%;
+    font-size: 0.7rem;
+    color: #fff;
+    font-weight: 600;
+}
+.odoo-form-avatar:hover .avatar-overlay { opacity: 1; }
+
+.odoo-form-title-area { flex: 1; }
+.odoo-form-title-area .form-control {
+    font-size: 1.3rem;
+    font-weight: 600;
+    border: none;
+    border-bottom: 2px solid transparent;
+    border-radius: 0;
+    padding: 4px 0;
+    color: var(--odoo-text-dark);
+}
+.odoo-form-title-area .form-control:focus {
+    border-bottom-color: var(--odoo-purple);
+    box-shadow: none;
+    outline: none;
+}
+
+.odoo-form-body { padding: 20px 24px; }
+
+.odoo-form-section        { margin-bottom: 24px; }
+.odoo-form-section-title  {
+    font-size: 0.8rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: #888;
+    margin-bottom: 12px;
+    padding-bottom: 6px;
+    border-bottom: 1px solid var(--odoo-border);
+}
+
+.odoo-form-body .form-label { font-size: 0.82rem; font-weight: 500; color: #666; margin-bottom: 3px; }
+.odoo-form-body .form-control,
+.odoo-form-body .form-select {
+    font-size: 0.875rem;
+    border-radius: 4px;
+    border: 1px solid var(--odoo-border);
+}
+.odoo-form-body .form-control:focus,
+.odoo-form-body .form-select:focus {
+    border-color: var(--odoo-purple);
+    box-shadow: 0 0 0 2px rgba(135,90,123,0.15);
+}
+
+.odoo-form-footer {
+    padding: 16px 24px;
+    background: #fafafa;
+    border-top: 1px solid var(--odoo-border);
+    display: flex;
+    gap: 10px;
+    align-items: center;
+}
+
+/* ============================================================
+   Avatar grande en perfil
+   ============================================================ */
+.perfil-avatar-grande {
+    width: 100px;
+    height: 100px;
+    border-radius: 50%;
+    background: var(--odoo-purple);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 2.2rem;
+    font-weight: 700;
+    color: #fff;
+    overflow: hidden;
+    border: 3px solid var(--odoo-purple-light);
+}
+.perfil-avatar-grande img { width: 100%; height: 100%; object-fit: cover; }
+
+/* ============================================================
+   Estado vacío
+   ============================================================ */
+.odoo-empty-state {
+    text-align: center;
+    padding: 60px 20px;
+    color: #aaa;
+    background: var(--odoo-gray-bg);
+}
+.odoo-empty-state svg { margin-bottom: 16px; opacity: 0.4; }
+.odoo-empty-state p   { font-size: 1rem; margin-bottom: 16px; }

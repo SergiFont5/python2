@@ -1,0 +1,29 @@
+{% extends "base_auth.html" %}
+
+{% block titulo_pagina %}Iniciar sesión{% endblock %}
+{% block subtitulo %}Inicia sesión en tu cuenta{% endblock %}
+
+{% block contenido %}
+<form method="POST" action="{{ url_for('auth.pagina_login') }}" novalidate>
+
+    <div class="mb-3">
+        <label for="email" class="form-label">Email</label>
+        <input type="email" id="email" name="email" class="form-control"
+               placeholder="tu@email.com" required autofocus>
+    </div>
+
+    <div class="mb-4">
+        <label for="password" class="form-label">Contraseña</label>
+        <input type="password" id="password" name="password" class="form-control"
+               placeholder="Contraseña" required>
+    </div>
+
+    <button type="submit" class="btn btn-odoo w-100">Iniciar sesión</button>
+
+</form>
+{% endblock %}
+
+{% block pie_auth %}
+    ¿No tienes cuenta?
+    <a href="{{ url_for('auth.pagina_registro') }}">Regístrate</a>
+{% endblock %}

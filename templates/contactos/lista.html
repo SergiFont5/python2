@@ -1,0 +1,289 @@
+{% extends "base.html" %}
+
+{% block titulo_pagina %}Contactos{% endblock %}
+
+{% block breadcrumbs %}
+<div class="odoo-breadcrumb-bar">
+    <nav aria-label="breadcrumb">
+        <ol class="breadcrumb">
+            <li class="breadcrumb-item">
+                <a href="{{ url_for('pantalla_apps') }}">Aplicaciones</a>
+            </li>
+            <li class="breadcrumb-item active">Contactos</li>
+        </ol>
+    </nav>
+</div>
+{% endblock %}
+
+{% block contenido %}
+
+<!-- Barra de herramientas -->
+<div class="odoo-toolbar">
+
+    <!-- Nuevo -->
+    <a href="{{ url_for('contactos.nuevo_contacto') }}" class="btn btn-odoo">
+        Nuevo
+    </a>
+
+    <!-- Búsqueda -->
+    <form method="GET" action="{{ url_for('contactos.lista_contactos') }}"
+          class="odoo-search-form">
+        <input type="hidden" name="vista" value="{{ vista }}">
+        {% if solo_favoritos %}<input type="hidden" name="favoritos" value="1">{% endif %}
+        <input type="text" name="q" value="{{ q }}" class="odoo-search-input"
+               placeholder="Buscar contactos...">
+        <button type="submit" class="btn btn-odoo-outline btn-sm">
+            <svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" fill="currentColor" viewBox="0 0 16 16">
+                <path d="M11.742 10.344a6.5 6.5 0 1 0-1.397 1.398h-.001c.03.04.062.078.098.115l3.85 3.85a1 1 0 0 0 1.415-1.414l-3.85-3.85a1.007 1.007 0 0 0-.115-.099zm-5.242 1.656a5.5 5.5 0 1 1 0-11 5.5 5.5 0 0 1 0 11z"/>
+            </svg>
+        </button>
+        {% if q %}
+        <a href="{{ url_for('contactos.lista_contactos', vista=vista) }}"
+           class="btn btn-odoo-outline btn-sm">✕</a>
+        {% endif %}
+    </form>
+
+    <!-- Separador -->
+    <div class="toolbar-sep"></div>
+
+    <!-- Filtro favoritos -->
+    {% if solo_favoritos %}
+    <a href="{{ url_for('contactos.lista_contactos', q=q, vista=vista) }}"
+       class="btn btn-fav btn-fav--activo" title="Mostrando solo favoritos">
+        ★ Favoritos
+    </a>
+    {% else %}
+    <a href="{{ url_for('contactos.lista_contactos', q=q, vista=vista, favoritos=1) }}"
+       class="btn btn-fav" title="Mostrar solo favoritos">
+        ☆ Favoritos
+    </a>
+    {% endif %}
+
+    <!-- Toggle vista (derecha) -->
+    <div class="vista-toggle ms-auto">
+        <a href="{{ url_for('contactos.lista_contactos', q=q, favoritos='1' if solo_favoritos else '', vista='kanban') }}"
+           class="vista-btn {% if vista == 'kanban' %}activo{% endif %}" title="Vista Kanban">
+            <!-- Icono cuadrícula -->
+            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" viewBox="0 0 16 16">
+                <path d="M1 2.5A1.5 1.5 0 0 1 2.5 1h3A1.5 1.5 0 0 1 7 2.5v3A1.5 1.5 0 0 1 5.5 7h-3A1.5 1.5 0 0 1 1 5.5v-3zm8 0A1.5 1.5 0 0 1 10.5 1h3A1.5 1.5 0 0 1 15 2.5v3A1.5 1.5 0 0 1 13.5 7h-3A1.5 1.5 0 0 1 9 5.5v-3zm-8 8A1.5 1.5 0 0 1 2.5 9h3A1.5 1.5 0 0 1 7 10.5v3A1.5 1.5 0 0 1 5.5 15h-3A1.5 1.5 0 0 1 1 13.5v-3zm8 0A1.5 1.5 0 0 1 10.5 9h3a1.5 1.5 0 0 1 1.5 1.5v3a1.5 1.5 0 0 1-1.5 1.5h-3A1.5 1.5 0 0 1 9 13.5v-3z"/>
+            </svg>
+        </a>
+        <a href="{{ url_for('contactos.lista_contactos', q=q, favoritos='1' if solo_favoritos else '', vista='lista') }}"
+           class="vista-btn {% if vista == 'lista' %}activo{% endif %}" title="Vista Lista">
+            <!-- Icono lista -->
+            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" viewBox="0 0 16 16">
+                <path fill-rule="evenodd" d="M2.5 12a.5.5 0 0 1 .5-.5h10a.5.5 0 0 1 0 1H3a.5.5 0 0 1-.5-.5zm0-4a.5.5 0 0 1 .5-.5h10a.5.5 0 0 1 0 1H3a.5.5 0 0 1-.5-.5zm0-4a.5.5 0 0 1 .5-.5h10a.5.5 0 0 1 0 1H3a.5.5 0 0 1-.5-.5z"/>
+            </svg>
+        </a>
+    </div>
+
+</div>
+
+<!-- Info búsqueda / favoritos -->
+{% if q or solo_favoritos %}
+<div class="odoo-toolbar-info">
+    {% if solo_favoritos %}★ Solo favoritos — {% endif %}
+    {{ contactos|length }} contacto(s)
+    {% if q %} para "<strong>{{ q }}</strong>"{% endif %}
+</div>
+{% endif %}
+
+<!-- ==================== VISTA KANBAN ==================== -->
+{% if vista == 'kanban' %}
+
+{% if contactos %}
+<div class="odoo-kanban-grid">
+    {% set colores = ['#875A7B', '#5B7BE8', '#4CAF82', '#E07B54', '#7B5BE8'] %}
+    {% for contacto in contactos %}
+    {% set color = colores[loop.index0 % colores|length] %}
+    <div class="contacto-card">
+
+        <!-- Estrella favorito (arriba derecha) -->
+        <form method="POST"
+              action="{{ url_for('contactos.toggle_favorito', id=contacto.id) }}"
+              class="fav-form">
+            <button type="submit" class="fav-star {% if contacto.favorito %}fav-star--activo{% endif %}"
+                    title="{% if contacto.favorito %}Quitar de favoritos{% else %}Añadir a favoritos{% endif %}">
+                {% if contacto.favorito %}★{% else %}☆{% endif %}
+            </button>
+        </form>
+
+        <!-- Avatar -->
+        <div class="contacto-avatar" style="background-color: {{ color }};">
+            {% if contacto.foto %}
+                <img src="{{ url_for('static', filename='uploads/fotos/' + contacto.foto) }}"
+                     alt="{{ contacto.nombre_completo }}">
+            {% else %}
+                {{ contacto.iniciales }}
+            {% endif %}
+        </div>
+
+        <div class="contacto-nombre">{{ contacto.nombre_completo }}</div>
+
+        {% if contacto.empresa %}
+        <div class="contacto-empresa">
+            {% if contacto.es_empresa %}
+            <svg xmlns="http://www.w3.org/2000/svg" width="11" height="11" fill="#888" viewBox="0 0 16 16" style="margin-right:2px">
+                <path d="M14.763.075A.5.5 0 0 1 15 .5v15a.5.5 0 0 1-.5.5h-3a.5.5 0 0 1-.5-.5V14h-1v1.5a.5.5 0 0 1-.5.5h-9a.5.5 0 0 1-.5-.5V10a.5.5 0 0 1 .342-.474L6 7.64V4.5a.5.5 0 0 1 .276-.447l8-4a.5.5 0 0 1 .487.022z"/>
+            </svg>
+            {% endif %}
+            {{ contacto.empresa }}
+        </div>
+        {% else %}
+        <div class="contacto-empresa">&nbsp;</div>
+        {% endif %}
+
+        <div class="contacto-info">
+            {% if contacto.email %}
+            <div class="info-row">
+                <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" fill="currentColor" viewBox="0 0 16 16">
+                    <path d="M0 4a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H2a2 2 0 0 1-2-2V4zm2-1a1 1 0 0 0-1 1v.217l7 4.2 7-4.2V4a1 1 0 0 0-1-1H2zm13 2.383-4.708 2.825L15 11.105V5.383zm-.034 6.876-5.64-3.471L8 9.583l-1.326-.795-5.64 3.47A1 1 0 0 0 2 13h12a1 1 0 0 0 .966-.741zM1 11.105l4.708-2.897L1 5.383v5.722z"/>
+                </svg>
+                <span>{{ contacto.email }}</span>
+            </div>
+            {% endif %}
+            {% if contacto.telefono %}
+            <div class="info-row">
+                <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" fill="currentColor" viewBox="0 0 16 16">
+                    <path d="M3.654 1.328a.678.678 0 0 0-1.015-.063L1.605 2.3c-.483.484-.661 1.169-.45 1.77a17.568 17.568 0 0 0 4.168 6.608 17.569 17.569 0 0 0 6.608 4.168c.601.211 1.286.033 1.77-.45l1.034-1.034a.678.678 0 0 0-.063-1.015l-2.307-1.794a.678.678 0 0 0-.58-.122l-2.19.547a1.745 1.745 0 0 1-1.657-.459L5.482 8.062a1.745 1.745 0 0 1-.46-1.657l.548-2.19a.678.678 0 0 0-.122-.58L3.654 1.328z"/>
+                </svg>
+                <span>{{ contacto.telefono }}</span>
+            </div>
+            {% endif %}
+            {% if not contacto.email and not contacto.telefono %}
+            <div class="info-row" style="color:#ccc;font-style:italic;">Sin datos de contacto</div>
+            {% endif %}
+        </div>
+
+        <div class="contacto-actions">
+            <a href="{{ url_for('contactos.editar_contacto', id=contacto.id) }}"
+               class="btn btn-sm btn-odoo-outline">Editar</a>
+            <form method="POST"
+                  action="{{ url_for('contactos.eliminar_contacto', id=contacto.id) }}"
+                  onsubmit="return confirm('¿Eliminar a {{ contacto.nombre_completo }}?')">
+                <button type="submit" class="btn btn-sm btn-outline-danger">Eliminar</button>
+            </form>
+        </div>
+
+    </div>
+    {% endfor %}
+</div>
+
+{% else %}
+<div class="odoo-empty-state">
+    <svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" fill="#aaa" viewBox="0 0 16 16">
+        <path d="M15 14s1 0 1-1-1-4-5-4-5 3-5 4 1 1 1 1h8zm-7.978-1A.261.261 0 0 1 7 12.996c.001-.264.167-1.03.76-1.72C8.312 10.629 9.282 10 11 10c1.717 0 2.687.63 3.24 1.276.593.69.758 1.457.76 1.72l-.008.002A.274.274 0 0 1 15 13H7.022zM11 7a2 2 0 1 0 0-4 2 2 0 0 0 0 4zm3-2a3 3 0 1 1-6 0 3 3 0 0 1 6 0zM6.936 9.28a5.88 5.88 0 0 0-1.23-.247A7.35 7.35 0 0 0 5 9c-4 0-5 3-5 4 0 .667.333 1 1 1h4.216A2.238 2.238 0 0 1 5 13c0-1.01.377-2.042 1.09-2.904.243-.294.526-.569.846-.816zM4.92 10A5.493 5.493 0 0 0 4 13H1c0-.26.164-1.03.76-1.724.545-.636 1.492-1.256 3.16-1.275zM1.5 5.5a3 3 0 1 1 6 0 3 3 0 0 1-6 0zm3-2a2 2 0 1 0 0 4 2 2 0 0 0 0-4z"/>
+    </svg>
+    {% if solo_favoritos %}
+    <p>No tienes contactos marcados como favoritos.</p>
+    <a href="{{ url_for('contactos.lista_contactos') }}" class="btn btn-odoo-outline">Ver todos</a>
+    {% elif q %}
+    <p>No se encontraron contactos para "<strong>{{ q }}</strong>".</p>
+    <a href="{{ url_for('contactos.lista_contactos') }}" class="btn btn-odoo-outline">Ver todos</a>
+    {% else %}
+    <p>No hay contactos todavía.</p>
+    <a href="{{ url_for('contactos.nuevo_contacto') }}" class="btn btn-odoo">Crear primer contacto</a>
+    {% endif %}
+</div>
+{% endif %}
+
+<!-- ==================== VISTA LISTA ==================== -->
+{% elif vista == 'lista' %}
+
+{% if contactos %}
+<div class="odoo-list-wrapper">
+    <table class="odoo-list-table">
+        <thead>
+            <tr>
+                <th class="col-fav"></th>
+                <th class="col-avatar"></th>
+                <th>Nombre</th>
+                <th>Empresa</th>
+                <th>Email</th>
+                <th>Teléfono</th>
+                <th>Ciudad</th>
+                <th>País</th>
+                <th class="col-acciones"></th>
+            </tr>
+        </thead>
+        <tbody>
+            {% set colores = ['#875A7B', '#5B7BE8', '#4CAF82', '#E07B54', '#7B5BE8'] %}
+            {% for contacto in contactos %}
+            {% set color = colores[loop.index0 % colores|length] %}
+            <tr class="odoo-list-row {% if contacto.favorito %}fav-row{% endif %}">
+
+                <!-- Estrella favorito -->
+                <td class="col-fav">
+                    <form method="POST"
+                          action="{{ url_for('contactos.toggle_favorito', id=contacto.id) }}">
+                        <button type="submit"
+                                class="fav-star {% if contacto.favorito %}fav-star--activo{% endif %}"
+                                title="{% if contacto.favorito %}Quitar de favoritos{% else %}Añadir a favoritos{% endif %}">
+                            {% if contacto.favorito %}★{% else %}☆{% endif %}
+                        </button>
+                    </form>
+                </td>
+
+                <!-- Avatar pequeño -->
+                <td class="col-avatar">
+                    <div class="contacto-avatar-sm" style="background-color: {{ color }};">
+                        {% if contacto.foto %}
+                            <img src="{{ url_for('static', filename='uploads/fotos/' + contacto.foto) }}"
+                                 alt="{{ contacto.nombre_completo }}">
+                        {% else %}
+                            {{ contacto.iniciales }}
+                        {% endif %}
+                    </div>
+                </td>
+
+                <td class="col-nombre">
+                    <span class="list-nombre">{{ contacto.nombre_completo }}</span>
+                    {% if contacto.es_empresa %}
+                    <span class="badge-empresa">Empresa</span>
+                    {% endif %}
+                </td>
+                <td>{{ contacto.empresa or '—' }}</td>
+                <td>{{ contacto.email or '—' }}</td>
+                <td>{{ contacto.telefono or contacto.movil or '—' }}</td>
+                <td>{{ contacto.ciudad or '—' }}</td>
+                <td>{{ contacto.pais or '—' }}</td>
+
+                <!-- Acciones -->
+                <td class="col-acciones">
+                    <a href="{{ url_for('contactos.editar_contacto', id=contacto.id) }}"
+                       class="btn btn-sm btn-odoo-outline">Editar</a>
+                    <form method="POST"
+                          action="{{ url_for('contactos.eliminar_contacto', id=contacto.id) }}"
+                          class="d-inline"
+                          onsubmit="return confirm('¿Eliminar a {{ contacto.nombre_completo }}?')">
+                        <button type="submit" class="btn btn-sm btn-outline-danger">Eliminar</button>
+                    </form>
+                </td>
+
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+
+{% else %}
+<div class="odoo-empty-state">
+    <svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" fill="#aaa" viewBox="0 0 16 16">
+        <path d="M15 14s1 0 1-1-1-4-5-4-5 3-5 4 1 1 1 1h8zm-7.978-1A.261.261 0 0 1 7 12.996c.001-.264.167-1.03.76-1.72C8.312 10.629 9.282 10 11 10c1.717 0 2.687.63 3.24 1.276.593.69.758 1.457.76 1.72l-.008.002A.274.274 0 0 1 15 13H7.022zM11 7a2 2 0 1 0 0-4 2 2 0 0 0 0 4zm3-2a3 3 0 1 1-6 0 3 3 0 0 1 6 0zM6.936 9.28a5.88 5.88 0 0 0-1.23-.247A7.35 7.35 0 0 0 5 9c-4 0-5 3-5 4 0 .667.333 1 1 1h4.216A2.238 2.238 0 0 1 5 13c0-1.01.377-2.042 1.09-2.904.243-.294.526-.569.846-.816zM4.92 10A5.493 5.493 0 0 0 4 13H1c0-.26.164-1.03.76-1.724.545-.636 1.492-1.256 3.16-1.275zM1.5 5.5a3 3 0 1 1 6 0 3 3 0 0 1-6 0zm3-2a2 2 0 1 0 0 4 2 2 0 0 0 0-4z"/>
+    </svg>
+    {% if solo_favoritos %}
+    <p>No tienes contactos marcados como favoritos.</p>
+    <a href="{{ url_for('contactos.lista_contactos', vista='lista') }}" class="btn btn-odoo-outline">Ver todos</a>
+    {% elif q %}
+    <p>No se encontraron resultados para "<strong>{{ q }}</strong>".</p>
+    <a href="{{ url_for('contactos.lista_contactos', vista='lista') }}" class="btn btn-odoo-outline">Ver todos</a>
+    {% else %}
+    <p>No hay contactos todavía.</p>
+    <a href="{{ url_for('contactos.nuevo_contacto') }}" class="btn btn-odoo">Crear primer contacto</a>
+    {% endif %}
+</div>
+{% endif %}
+
+{% endif %}
+
+{% endblock %}

@@ -1,0 +1,198 @@
+{% extends "base.html" %}
+
+{% block titulo_pagina %}{% if contacto %}Editar contacto{% else %}Nuevo contacto{% endif %}{% endblock %}
+
+{% block breadcrumbs %}
+<div class="odoo-breadcrumb-bar">
+    <nav aria-label="breadcrumb">
+        <ol class="breadcrumb">
+            <li class="breadcrumb-item">
+                <a href="{{ url_for('pantalla_apps') }}">Aplicaciones</a>
+            </li>
+            <li class="breadcrumb-item">
+                <a href="{{ url_for('contactos.lista_contactos') }}">Contactos</a>
+            </li>
+            <li class="breadcrumb-item active">
+                {% if contacto %}{{ contacto.nombre_completo }}{% else %}Nuevo{% endif %}
+            </li>
+        </ol>
+    </nav>
+</div>
+{% endblock %}
+
+{% block contenido %}
+
+{% if contacto %}
+{% set accion = url_for('contactos.editar_contacto', id=contacto.id) %}
+{% else %}
+{% set accion = url_for('contactos.nuevo_contacto') %}
+{% endif %}
+
+<form method="POST" action="{{ accion }}" enctype="multipart/form-data" novalidate>
+
+<div class="odoo-form-wrapper">
+
+    <!-- Cabecera del formulario: avatar + nombre -->
+    <div class="odoo-form-header">
+
+        <!-- Avatar / foto -->
+        <label for="foto" class="odoo-form-avatar" title="Cambiar foto">
+            {% if contacto and contacto.foto %}
+                <img src="{{ url_for('static', filename='uploads/fotos/' + contacto.foto) }}"
+                     alt="{{ contacto.nombre_completo }}" id="preview-avatar">
+            {% else %}
+                <span id="preview-initials">
+                    {% if contacto %}{{ contacto.iniciales }}{% else %}?{% endif %}
+                </span>
+                <img src="" alt="" id="preview-avatar" style="display:none;">
+            {% endif %}
+            <div class="avatar-overlay">Cambiar foto</div>
+        </label>
+        <input type="file" id="foto" name="foto" accept="image/*" class="d-none"
+               onchange="previewFoto(this)">
+
+        <!-- Nombre principal -->
+        <div class="odoo-form-title-area">
+            <input type="text" name="nombre" id="nombre" class="form-control"
+                   placeholder="Nombre del contacto"
+                   value="{% if contacto %}{{ contacto.nombre }}{% endif %}" required>
+            <small class="text-muted" style="font-size:0.75rem;">Nombre *</small>
+
+            <!-- Tipo: persona / empresa -->
+            <div class="form-check form-switch mt-2">
+                <input class="form-check-input" type="checkbox" id="es_empresa" name="es_empresa"
+                       {% if contacto and contacto.es_empresa %}checked{% endif %}>
+                <label class="form-check-label" for="es_empresa"
+                       style="font-size:0.82rem; color:#666;">Es empresa</label>
+            </div>
+        </div>
+
+    </div><!-- /odoo-form-header -->
+
+    <!-- Cuerpo del formulario -->
+    <div class="odoo-form-body">
+
+        <div class="row g-4">
+            <!-- Columna izquierda -->
+            <div class="col-md-6">
+
+                <!-- Sección: Información general -->
+                <div class="odoo-form-section">
+                    <div class="odoo-form-section-title">Información general</div>
+
+                    <div class="mb-3">
+                        <label for="apellidos" class="form-label">Apellidos</label>
+                        <input type="text" id="apellidos" name="apellidos" class="form-control"
+                               value="{% if contacto %}{{ contacto.apellidos or '' }}{% endif %}">
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="empresa" class="form-label">Empresa</label>
+                        <input type="text" id="empresa" name="empresa" class="form-control"
+                               value="{% if contacto %}{{ contacto.empresa or '' }}{% endif %}">
+                    </div>
+                </div>
+
+                <!-- Sección: Contacto -->
+                <div class="odoo-form-section">
+                    <div class="odoo-form-section-title">Información de contacto</div>
+
+                    <div class="mb-3">
+                        <label for="email" class="form-label">Email</label>
+                        <input type="email" id="email" name="email" class="form-control"
+                               value="{% if contacto %}{{ contacto.email or '' }}{% endif %}">
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="telefono" class="form-label">Teléfono</label>
+                        <input type="tel" id="telefono" name="telefono" class="form-control"
+                               value="{% if contacto %}{{ contacto.telefono or '' }}{% endif %}">
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="movil" class="form-label">Móvil</label>
+                        <input type="tel" id="movil" name="movil" class="form-control"
+                               value="{% if contacto %}{{ contacto.movil or '' }}{% endif %}">
+                    </div>
+                </div>
+
+            </div><!-- /col izquierda -->
+
+            <!-- Columna derecha -->
+            <div class="col-md-6">
+
+                <!-- Sección: Dirección -->
+                <div class="odoo-form-section">
+                    <div class="odoo-form-section-title">Dirección</div>
+
+                    <div class="mb-3">
+                        <label for="direccion" class="form-label">Dirección</label>
+                        <input type="text" id="direccion" name="direccion" class="form-control"
+                               value="{% if contacto %}{{ contacto.direccion or '' }}{% endif %}">
+                    </div>
+
+                    <div class="row g-2 mb-3">
+                        <div class="col-7">
+                            <label for="ciudad" class="form-label">Ciudad</label>
+                            <input type="text" id="ciudad" name="ciudad" class="form-control"
+                                   value="{% if contacto %}{{ contacto.ciudad or '' }}{% endif %}">
+                        </div>
+                        <div class="col-5">
+                            <label for="codigo_postal" class="form-label">C.P.</label>
+                            <input type="text" id="codigo_postal" name="codigo_postal" class="form-control"
+                                   value="{% if contacto %}{{ contacto.codigo_postal or '' }}{% endif %}">
+                        </div>
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="pais" class="form-label">País</label>
+                        <input type="text" id="pais" name="pais" class="form-control"
+                               value="{% if contacto %}{{ contacto.pais or '' }}{% endif %}">
+                    </div>
+                </div>
+
+                <!-- Sección: Notas -->
+                <div class="odoo-form-section">
+                    <div class="odoo-form-section-title">Notas</div>
+                    <textarea id="notas" name="notas" class="form-control" rows="4"
+                              placeholder="Notas internas...">{% if contacto %}{{ contacto.notas or '' }}{% endif %}</textarea>
+                </div>
+
+            </div><!-- /col derecha -->
+        </div><!-- /row -->
+
+    </div><!-- /odoo-form-body -->
+
+    <!-- Pie del formulario -->
+    <div class="odoo-form-footer">
+        <button type="submit" class="btn btn-odoo">
+            {% if contacto %}Guardar cambios{% else %}Crear contacto{% endif %}
+        </button>
+        <a href="{{ url_for('contactos.lista_contactos') }}" class="btn btn-odoo-outline">
+            Descartar
+        </a>
+    </div>
+
+</div><!-- /odoo-form-wrapper -->
+
+</form>
+
+{% endblock %}
+
+{% block scripts %}
+<script>
+function previewFoto(input) {
+    const avatar = document.getElementById('preview-avatar');
+    const initials = document.getElementById('preview-initials');
+    if (input.files && input.files[0]) {
+        const reader = new FileReader();
+        reader.onload = function(e) {
+            avatar.src = e.target.result;
+            avatar.style.display = 'block';
+            if (initials) initials.style.display = 'none';
+        };
+        reader.readAsDataURL(input.files[0]);
+    }
+}
+</script>
+{% endblock %}
